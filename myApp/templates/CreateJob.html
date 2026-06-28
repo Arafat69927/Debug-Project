@@ -1,0 +1,48 @@
+
+{% extends 'master/base.html' %}
+
+{% block body %}
+   <h1>Welcome, {{request.user.user_type}}</h1>
+   <a href="{% url 'addjob' %}" class="btn btn-primary btn-sm">+Add jobs</a>
+
+
+
+
+
+
+   <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">S name</th>
+      <th scope="col">job_title</th>
+      <th scope="col">company_name</th>
+      <th scope="col">location</th>
+      <th scope="col">description</th>
+      <th scope="col">salary</th>
+      <th scope="col">employment_type</th>
+      <th scope="col">application_deadline</th>
+ 
+    </tr>
+  </thead>
+  <tbody>
+    
+    {% for i in cre_dic %}
+            <tr>
+      <th scope="row">{{forloop.counter}}</th>
+      <td>{{i.job_title}}</td>
+       <td>{{i.company_name}}</td>
+        <td>{{i.location}}</td>
+        <td>{{i.description}}</td>
+         <td>{{i.salary}}</td>
+          <td>{{i.employment_type}}</td>
+           <td>{{i.application_deadline}}</td>
+    
+    </tr>
+    {% endfor %}
+        
+
+   
+  </tbody>
+</table>
+{% endblock body %}
+    
